@@ -1,0 +1,68 @@
+@font-face {
+    font-family: 'h2font';
+    src: url('./Fonts/RobotoSlab-SemiBold.woff') format('woff');
+}
+
+@font-face {
+    font-family: 'termfont';
+    src: url('./Fonts/CascadiaCode-Light.woff') format('woff');
+}
+
+@font-face {
+    font-family: 'pfont';
+    src: url('./Fonts/OpenSans-Regular.woff') format('woff');
+}
+
+@font-face {
+    font-family: 'qfont';
+    src: url('./Fonts/PlayfairDisplay-Italic.woff') format('woff');
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+body::-webkit-scrollbar {
+    display: none;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+p {
+    font-family: 'pfont';
+}
+
+h1 {
+    font-family: 'h2font';
+}
+
+h2 {
+    font-family: 'h2font';
+}
+
+q {
+    font-family: 'qfont';
+}
+
+label {
+    display: block;
+    font-family: 'pfont';
+}

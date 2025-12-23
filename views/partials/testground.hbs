@@ -1,0 +1,70 @@
+
+    <main class="flex flex-col relative w-screen justify-center items-center bg-gray-300 p-32">
+        <div class="flex flex-row w-full h-full justify-center items-center gap-10">
+            <div class="flex flex-col gap-2">
+                <div id="roadmap" class="flex flex-row gap-48">
+                    <div class="group flex flex-col">
+                        <div class="step opacity-0">A1</div>
+                        <div class="step opacity-0">A2</div>
+                        <div class="step opacity-0">A3</div>
+                    </div>
+                    <div class="group flex flex-col">
+                        <div class="step opacity-0">B1</div>
+                        <div class="step opacity-0">B2</div>
+                        <div class="step opacity-0">B3</div>
+                    </div>
+                    <div class="group flex flex-col">
+                        <div class="step opacity-0">C1</div>
+                        <div class="step opacity-0">C2</div>
+                        <div class="step opacity-0">C3</div>
+                    </div>
+                </div>
+                <div class="flex w-full">
+                    <div class="line-a w-1/2 h-2 bg-black scale-x-0 origin-left"></div>
+                    <div class="line-b w-1/2 h-2 bg-black scale-x-0 origin-left"></div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script>
+
+        const tl = gsap.timeline();
+        let lineCheck = 0;
+
+        document.querySelectorAll('.group').forEach(group => {
+            tl.fromTo(
+                group.querySelectorAll('.step'),
+                { opacity: 0, y: 40 },
+                {
+                opacity: 1,
+                y: 0,
+                stagger: 0.1,
+                duration: 0.4,
+                ease: 'power2.out'
+                }
+            );
+
+            if (lineCheck === 0) {
+                tl.to('.line-a', {
+                    scaleX: 1,
+                    duration: 1,
+                    ease: 'power2.out'
+                });
+            }
+
+            if (lineCheck === 1) {
+                tl.to('.line-b', {
+                    scaleX: 1,
+                    duration: 1,
+                    ease: 'power2.out'
+                });
+            }
+
+            lineCheck++;
+        });
+
+    </script>
